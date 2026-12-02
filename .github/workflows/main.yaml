@@ -18,6 +18,7 @@ jobs:
             runner: ubuntu-26.04-arm
         version:
           - v0.12.6
+          - v0.12.7
 
     name: Test ${{ matrix.version }} on ${{ matrix.os.arch }}
     runs-on: ${{ matrix.os.runner }}
