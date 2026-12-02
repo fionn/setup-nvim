@@ -16,8 +16,10 @@ jobs:
             runner: ubuntu-26.04
           - arch: ARM
             runner: ubuntu-26.04-arm
+        version:
+          - v0.12.6
 
-    name: Test on ${{ matrix.os.arch }}
+    name: Test ${{ matrix.version }} on ${{ matrix.os.arch }}
     runs-on: ${{ matrix.os.runner }}
 
     steps:
@@ -30,7 +32,7 @@ jobs:
       - name: Install Neovim
         uses: $/
         with:
-          version: v0.12.6
+          version: ${{ matrix.version }}
 
       - name: Get nvim location
         run: which nvim
